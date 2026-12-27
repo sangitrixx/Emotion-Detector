@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotion Reader: emotion detection in text</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-emotion="none" class="on-try">
+<header class="top">
+  <div class="brand">
+    <span class="brand-name">Emotion Reader</span>
+    <span class="brand-sub">CORE-111 mini project, University of Nepal</span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-view="try" aria-selected="true">Try it</button>
+    <button role="tab" data-view="results" aria-selected="false">Model results</button>
+    <button role="tab" data-view="about" aria-selected="false">About</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TRY IT -->
+  <section id="view-try" class="view" aria-labelledby="try-title">
+    <h1 id="try-title" class="sr-only">Try the emotion classifier</h1>
+    <div class="try-grid">
+      <div class="paper">
+        <label for="input" class="field-label">Write one sentence in English</label>
+        <textarea id="input" rows="3" maxlength="1000" spellcheck="true"
+          placeholder="For example: Thank you for helping me, I am so grateful."></textarea>
+        <div class="actions">
+          <button id="go" class="primary">Read emotion</button>
+          <button id="clear" class="quiet" type="button">Clear</button>
+          <span class="hint">Ctrl + Enter also works</span>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <div class="examples">
+          <h2>Sentences to try</h2>
+          <ul id="examples-ok" class="example-list"></ul>
+          <h2>Where it struggles</h2>
+          <ul id="examples-hard" class="example-list"></ul>
+        </div>
+        <section class="history" id="history-wrap" hidden>
+          <h2>Recent sentences</h2>
+          <ul id="history"></ul>
+        </section>
+      </div>
+
+      <aside class="side">
+        <div class="reading" aria-live="polite">
+          <div id="empty" class="empty">
+            <p>The predicted emotion appears here, together with the words that decided it.</p>
+          </div>
+          <div id="result" hidden>
+            <p class="small">The model reads this as</p>
+            <p id="r-label" class="verdict"></p>
+            <p id="r-conf" class="conf"></p>
+            <div id="bars" class="bars"></div>
+
+            <div id="text-explain">
+              <h2 class="sub">How the model read it</h2>
+              <p class="small">Stop words are removed and words are reduced to their base form. Shaded words pushed the result towards the prediction; underlined words pushed against it.</p>
+              <p id="tokens" class="tokens"></p>
+            </div>
+            <p id="r-model" class="small model"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </section>
+
+  <!-- RESULTS -->
+  <section id="view-results" class="view" hidden aria-labelledby="results-title">
+    <h1 id="results-title">Model results</h1>
+    <div id="results-body"><p class="small">Loading results...</p></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="view-about" class="view" hidden aria-labelledby="about-title">
+    <h1 id="about-title">About this project</h1>
+    <div class="about">
+      <p class="lead">This system reads a short English sentence and classifies the emotion behind it as happy, sad, angry or neutral. It follows the proposal submitted to Dr. Ramesh Marikhu for CORE-111, Basics of Computer Science and Artificial Intelligence.</p>
+      <h2>How a sentence is processed</h2>
+      <ol class="steps">
+        <li><strong>Clean.</strong> Lower-case the text, remove links and mentions, expand contractions such as "can't" to "can not", and keep "!" and emoticons as tokens.</li>
+        <li><strong>Tokenise and filter.</strong> Split into words and remove stop words, but keep negations such as "not" and "never" because they can flip the meaning.</li>
+        <li><strong>Lemmatise.</strong> Reduce words to their base form, for example "crying" becomes "cry".</li>
+        <li><strong>Vectorise.</strong> Turn the words and word pairs into numbers with Bag of Words or TF-IDF.</li>
+        <li><strong>Classify.</strong> Multinomial Naive Bayes, Logistic Regression and a linear SVM are compared with a word-lexicon baseline. The model with the best validation macro-F1 is used on the Try it page.</li>
+      </ol>
+      <h2>Data</h2>
+      <p>The models are trained on GoEmotions, a set of Reddit comments labelled by human annotators and released by Google Research. Its fine-grained labels are grouped into the four classes used here.</p>
+      <h2>Limits</h2>
+      <p>The system handles English only and four emotions. It does not detect sarcasm, it can miss negation, and it is weaker on sentences that mix several feelings. Fear, surprise and disgust, and Nepali or Romanized Nepali text, are left for future work.</p>
+      <h2>Team</h2>
+      <p>Bhanubhakta Banjade, Bipin Timalsina and Sangit Regmi, Section A.</p>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
